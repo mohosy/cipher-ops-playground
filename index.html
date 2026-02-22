@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cipher Ops Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="left-panel">
+      <h1>Cipher Ops Playground</h1>
+      <p>Encode, decode, and inspect language statistics in one cryptography workbench.</p>
+
+      <label>
+        Cipher
+        <select id="cipherType">
+          <option value="caesar">Caesar</option>
+          <option value="vigenere">Vigenere</option>
+          <option value="atbash">Atbash</option>
+          <option value="railFence">Rail Fence</option>
+        </select>
+      </label>
+
+      <label>
+        Mode
+        <select id="mode">
+          <option value="encode">Encode</option>
+          <option value="decode">Decode</option>
+        </select>
+      </label>
+
+      <label>
+        Key
+        <input id="key" type="text" value="3" />
+      </label>
+
+      <label>
+        Input
+        <textarea id="inputText" rows="8">Recruiters notice engineers who explain tradeoffs with data and ship reliable systems.</textarea>
+      </label>
+
+      <div class="actions">
+        <button id="transformBtn">Transform</button>
+        <button id="crackBtn">Crack Caesar</button>
+      </div>
+
+      <article class="card">
+        <h2>Quick Metrics</h2>
+        <p id="metrics"></p>
+      </article>
+    </section>
+
+    <section class="right-panel">
+      <article class="card output-card">
+        <h2>Output</h2>
+        <textarea id="outputText" rows="8" readonly></textarea>
+      </article>
+
+      <article class="card">
+        <h2>Letter Frequency</h2>
+        <canvas id="freqChart"></canvas>
+      </article>
+
+      <article class="card">
+        <h2>Caesar Candidate Ranking</h2>
+        <ol id="ranking"></ol>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
